@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Compliance Result — Legal Metrology Compliance System</title>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/results.css">
+</head>
+<body>
+  <div class="app-shell" id="app-shell">
+    <div class="main-content">
+      <div class="page-header">
+        <div>
+          <h1>Compliance Result</h1>
+          <div class="subtitle" id="inspection-summary">Loading…</div>
+        </div>
+        <div>
+          <button class="btn-primary" id="generate-report-btn">Generate Report</button>
+        </div>
+      </div>
+
+      <div class="disclaimer-strip">
+        System-generated results are intended to assist inspection and preliminary compliance assessment.
+        Final legal determination remains with the competent authority.
+      </div>
+
+      <div id="products-container"><div class="empty-state">Loading products…</div></div>
+    </div>
+  </div>
+
+  <!-- Violation detail panel (evidence + rule + review actions) -->
+  <div id="violation-panel" class="violation-panel hidden">
+    <div class="violation-panel-inner">
+      <button id="close-panel-btn" class="btn-sm" style="float:right;">✕ Close</button>
+      <div id="violation-panel-content">Loading…</div>
+    </div>
+  </div>
+  <div id="panel-backdrop" class="panel-backdrop hidden"></div>
+
+  <script src="js/api.js"></script>
+  <script src="js/results.js"></script>
+</body>
+</html>

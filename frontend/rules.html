@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rule Management — Legal Metrology Compliance System</title>
+<link rel="stylesheet" href="css/base.css">
+</head>
+<body>
+  <div class="app-shell" id="app-shell">
+    <div class="main-content">
+      <div class="page-header">
+        <div>
+          <h1>Rule Management</h1>
+          <div class="subtitle">Admin only — configure legal rule metadata, severity, and applicability</div>
+        </div>
+      </div>
+
+      <div class="disclaimer-strip">
+        Legal text summaries below are working drafts for this system, not verified final legal wording.
+        Confirm against the official Legal Metrology gazette notifications before relying on them operationally.
+      </div>
+
+      <div class="card">
+        <table class="data-table" id="rules-table">
+          <thead>
+            <tr><th>Rule ID</th><th>Title</th><th>Category</th><th>Severity</th><th>Legal Reference</th><th>Active</th></tr>
+          </thead>
+          <tbody><tr><td colspan="6" class="empty-state">Loading…</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script>
+    API.requireAuth();
+    document.getElementById("app-shell").insertAdjacentHTML("afterbegin", UI.renderSidebar("rules.html"));
+
+    const user = API.getCurrentUser();
+    if (user.role !== "ADMIN") {
+      document.querySelector(".main-content").innerHTML = `<div class="empty-state">Admin access required.</div>`;
+    } else {
+      loadRules();
+    }
+
+    async function loadRules() {
+      try {
+        const resp = await API.listRules();
+        const rules = resp.results || resp;
+        document.querySelector("#rules-table tbody").innerHTML = rules.map((r) => `
+          <tr>
+            <td><strong>${UI.escapeHtml(r.rule_id)}</strong></td>
+            <td>${UI.escapeHtml(r.title)}</td>
+            <td>${UI.escapeHtml(r.category)}</td>
+            <td>${UI.badge(r.severity_default)}</td>
+            <td>${UI.escapeHtml(r.legal_reference)}</td>
+            <td>
+              <label style="display:flex; align-items:center; gap:6px; font-weight:400;">
+                <input type="checkbox" data-rule-id="${r.id}" ${r.is_active ? "checked" : ""} style="width:auto;">
+                ${r.is_active ? "Active" : "Inactive"}
+              </label>
+            </td>
+          </tr>
+        `).join("");
+
+        document.querySelectorAll('input[type=checkbox][data-rule-id]').forEach((cb) => {
+          cb.addEventListener("change", async () => {
+            cb.disabled = true;
+            try {
+              await API.updateRule(cb.dataset.ruleId, { is_active: cb.checked });
+              loadRules();
+            } catch (err) {
+              alert("Could not update rule.");
+              cb.disabled = false;
+            }
+          });
+        });
+      } catch (err) {
+        document.querySelector("#rules-table tbody").innerHTML = `<tr><td colspan="6" class="empty-state">Could not load rules.</td></tr>`;
+      }
+    }
+  </script>
+</body>
+</html>

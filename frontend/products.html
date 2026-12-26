@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Product Repository — Legal Metrology Compliance System</title>
+<link rel="stylesheet" href="css/base.css">
+</head>
+<body>
+  <div class="app-shell" id="app-shell">
+    <div class="main-content">
+      <div class="page-header">
+        <div>
+          <h1>Product Repository</h1>
+          <div class="subtitle">Search previously scanned products across all inspections</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="form-row">
+          <div>
+            <label for="search-input">Search (name / brand / batch number)</label>
+            <input type="text" id="search-input" placeholder="Type to search…">
+          </div>
+          <div>
+            <label for="category-filter">Category</label>
+            <select id="category-filter">
+              <option value="">All</option>
+              <option value="GENERAL">General</option>
+              <option value="FOOD">Food / FMCG</option>
+              <option value="COSMETIC">Cosmetic</option>
+              <option value="PAN_MASALA">Pan masala</option>
+              <option value="MEDICAL_DEVICE">Medical device</option>
+              <option value="HOUSEHOLD">Household</option>
+              <option value="OTHER">Other</option>
+            </select>
+          </div>
+          <div>
+            <label for="source-filter">Source</label>
+            <select id="source-filter">
+              <option value="">All</option>
+              <option value="PHYSICAL">Physical inspection</option>
+              <option value="ECOMMERCE">E-commerce listing</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <table class="data-table" id="products-table">
+          <thead>
+            <tr><th>Product</th><th>Brand</th><th>Category</th><th>Source</th><th>Batch</th><th>Compliance</th><th>Score</th></tr>
+          </thead>
+          <tbody><tr><td colspan="7" class="empty-state">Loading…</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/products.js"></script>
+</body>
+</html>

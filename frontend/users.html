@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>User Management — Legal Metrology Compliance System</title>
+<link rel="stylesheet" href="css/base.css">
+</head>
+<body>
+  <div class="app-shell" id="app-shell">
+    <div class="main-content">
+      <div class="page-header">
+        <div>
+          <h1>User Management</h1>
+          <div class="subtitle">Admin only — manage inspector/reviewer/admin accounts</div>
+        </div>
+      </div>
+
+      <div class="card" style="max-width: 560px;">
+        <h2>Create User</h2>
+        <form id="create-user-form">
+          <div class="form-row">
+            <div><label>Username</label><input type="text" id="u_username" required></div>
+            <div><label>Password</label><input type="password" id="u_password" required minlength="8"></div>
+          </div>
+          <div class="form-row">
+            <div><label>First name</label><input type="text" id="u_first"></div>
+            <div><label>Last name</label><input type="text" id="u_last"></div>
+          </div>
+          <div class="form-row">
+            <div><label>Email</label><input type="email" id="u_email"></div>
+            <div>
+              <label>Role</label>
+              <select id="u_role">
+                <option value="INSPECTOR">Inspector</option>
+                <option value="REVIEWER">Reviewer</option>
+                <option value="ADMIN">Admin</option>
+              </select>
+            </div>
+          </div>
+          <button type="submit" class="btn-primary" id="create-user-btn" style="margin-top:14px;">Create User</button>
+          <div class="field-error" id="create-user-error" style="display:none;"></div>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>All Users</h2>
+        <table class="data-table" id="users-table">
+          <thead><tr><th>Username</th><th>Name</th><th>Role</th><th>Active</th></tr></thead>
+          <tbody><tr><td colspan="4" class="empty-state">Loading…</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script>
+    API.requireAuth();
+    document.getElementById("app-shell").insertAdjacentHTML("afterbegin", UI.renderSidebar("users.html"));
+
+    const user = API.getCurrentUser();
+    if (user.role !== "ADMIN") {
+      document.querySelector(".main-content").innerHTML = `<div class="empty-state">Admin access required.</div>`;
+    } else {
+      loadUsers();
+
+      document.getElementById("create-user-form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const errBox = document.getElementById("create-user-error");
+        const btn = document.getElementById("create-user-btn");
+        errBox.style.display = "none";
+        btn.disabled = true;
+
+        try {
+          await API.createUser({
+            username: document.getElementById("u_username").value.trim(),
+            password: document.getElementById("u_password").value,
+            first_name: document.getElementById("u_first").value.trim(),
+            last_name: document.getElementById("u_last").value.trim(),
+            email: document.getElementById("u_email").value.trim(),
+            role: document.getElementById("u_role").value,
+          });
+          document.getElementById("create-user-form").reset();
+          loadUsers();
+        } catch (err) {
+          errBox.textContent = "Could not create user. Check the username is unique and password is valid.";
+          errBox.style.display = "block";
+        } finally {
+          btn.disabled = false;
+        }
+      });
+    }
+
+    async function loadUsers() {
+      try {
+        const resp = await API.listUsers();
+        const list = resp.results || resp;
+        document.querySelector("#users-table tbody").innerHTML = list.map((u) => `
+          <tr>
+            <td>${UI.escapeHtml(u.username)}</td>
+            <td>${UI.escapeHtml(`${u.first_name || ""} ${u.last_name || ""}`.trim() || "—")}</td>
+            <td>${UI.badge(u.role)}</td>
+            <td>${u.is_active_officer ? "Yes" : "No"}</td>
+          </tr>
+        `).join("");
+      } catch (err) {
+        document.querySelector("#users-table tbody").innerHTML = `<tr><td colspan="4" class="empty-state">Could not load users.</td></tr>`;
+      }
+    }
+  </script>
+</body>
+</html>

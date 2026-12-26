@@ -1,0 +1,202 @@
+/* ============================================================
+   base.css — shared design system for the whole application.
+   Professional enforcement-tool look: clean typography, cards,
+   tables, status badges. No gradients, no flashy animation.
+   ============================================================ */
+
+:root {
+  --color-navy: #1a3c6e;
+  --color-navy-dark: #122a4d;
+  --color-bg: #f4f6f9;
+  --color-surface: #ffffff;
+  --color-border: #dbe1e8;
+  --color-text: #1a1a1a;
+  --color-text-muted: #5c6b7a;
+
+  --color-green-bg: #e0f5e9;
+  --color-green-text: #1a7a3c;
+  --color-red-bg: #fde3e3;
+  --color-red-text: #a11d1d;
+  --color-yellow-bg: #fff4d9;
+  --color-yellow-text: #93701a;
+  --color-grey-bg: #eceff2;
+  --color-grey-text: #5c6b7a;
+
+  --radius: 6px;
+  --shadow-card: 0 1px 3px rgba(20, 30, 50, 0.08), 0 1px 2px rgba(20, 30, 50, 0.06);
+  --font-main: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-main);
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+a { color: var(--color-navy); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ---------- Layout shell ---------- */
+
+.app-shell { display: flex; min-height: 100vh; }
+
+.sidebar {
+  width: 230px;
+  flex-shrink: 0;
+  background: var(--color-navy-dark);
+  color: #dbe6f2;
+  padding: 20px 0;
+}
+.sidebar .brand {
+  font-weight: 700;
+  font-size: 15px;
+  color: #fff;
+  padding: 0 20px 20px 20px;
+  border-bottom: 1px solid rgba(255,255,255,0.12);
+  margin-bottom: 12px;
+  line-height: 1.3;
+}
+.sidebar .brand small { display: block; font-weight: 400; opacity: 0.7; font-size: 11px; margin-top: 4px; }
+.sidebar nav a {
+  display: block;
+  padding: 10px 20px;
+  color: #c3d2e3;
+  font-size: 13.5px;
+  border-left: 3px solid transparent;
+}
+.sidebar nav a:hover { background: rgba(255,255,255,0.06); text-decoration: none; }
+.sidebar nav a.active { background: rgba(255,255,255,0.1); border-left-color: #6fa8ff; color: #fff; font-weight: 600; }
+.sidebar .user-box {
+  margin-top: 24px;
+  padding: 12px 20px;
+  border-top: 1px solid rgba(255,255,255,0.12);
+  font-size: 12.5px;
+}
+.sidebar .user-box .role-badge { display: inline-block; margin-top: 4px; font-size: 10.5px; padding: 2px 7px; border-radius: 3px; background: rgba(255,255,255,0.15); }
+.sidebar .logout-btn { margin-top: 10px; background: none; border: 1px solid rgba(255,255,255,0.25); color: #dbe6f2; padding: 5px 10px; border-radius: 4px; font-size: 12px; cursor: pointer; }
+.sidebar .logout-btn:hover { background: rgba(255,255,255,0.1); }
+
+.main-content { flex: 1; padding: 28px 32px; max-width: 1300px; }
+
+.page-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; flex-wrap: wrap; gap: 10px; }
+.page-header h1 { font-size: 20px; margin: 0; color: var(--color-navy-dark); }
+.page-header .subtitle { font-size: 13px; color: var(--color-text-muted); margin-top: 3px; }
+
+/* ---------- Cards ---------- */
+
+.card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+  padding: 20px;
+  margin-bottom: 18px;
+}
+.card h2 { font-size: 15px; margin: 0 0 14px 0; color: var(--color-navy-dark); }
+
+.stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-bottom: 20px; }
+.stat-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  box-shadow: var(--shadow-card);
+}
+.stat-card .value { font-size: 26px; font-weight: 700; color: var(--color-navy-dark); }
+.stat-card .label { font-size: 12px; color: var(--color-text-muted); margin-top: 2px; }
+
+/* ---------- Buttons ---------- */
+
+button, .btn {
+  font-family: inherit;
+  font-size: 13.5px;
+  padding: 9px 16px;
+  border-radius: var(--radius);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text);
+  cursor: pointer;
+}
+button:hover, .btn:hover { background: #f0f3f7; }
+.btn-primary { background: var(--color-navy); color: #fff; border-color: var(--color-navy); }
+.btn-primary:hover { background: var(--color-navy-dark); }
+.btn-danger { background: var(--color-red-text); color: #fff; border-color: var(--color-red-text); }
+.btn-sm { padding: 5px 10px; font-size: 12px; }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* ---------- Forms ---------- */
+
+label { display: block; font-size: 12.5px; font-weight: 600; color: var(--color-text-muted); margin: 12px 0 5px; }
+input[type=text], input[type=password], input[type=email], input[type=datetime-local],
+input[type=number], select, textarea {
+  width: 100%;
+  padding: 9px 10px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  font-size: 13.5px;
+  font-family: inherit;
+  background: #fff;
+}
+textarea { resize: vertical; min-height: 70px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.field-error { color: var(--color-red-text); font-size: 11.5px; margin-top: 4px; }
+
+/* ---------- Tables ---------- */
+
+table.data-table { width: 100%; border-collapse: collapse; }
+table.data-table th {
+  text-align: left; font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.03em;
+  color: var(--color-text-muted); border-bottom: 2px solid var(--color-border); padding: 8px 10px;
+}
+table.data-table td { padding: 10px; border-bottom: 1px solid var(--color-border); font-size: 13.5px; }
+table.data-table tr:hover td { background: #f9fbfd; }
+table.data-table tr.clickable { cursor: pointer; }
+
+/* ---------- Status badges ---------- */
+
+.badge { display: inline-block; padding: 3px 9px; border-radius: 3px; font-size: 11px; font-weight: 700; letter-spacing: 0.02em; }
+.badge-compliant, .badge-completed, .badge-accepted { background: var(--color-green-bg); color: var(--color-green-text); }
+.badge-non_compliant, .badge-critical, .badge-rejected, .badge-failed { background: var(--color-red-bg); color: var(--color-red-text); }
+.badge-review_required, .badge-medium, .badge-pending, .badge-draft { background: var(--color-yellow-bg); color: var(--color-yellow-text); }
+.badge-high { background: var(--color-red-bg); color: var(--color-red-text); }
+.badge-low, .badge-not_applicable { background: var(--color-grey-bg); color: var(--color-grey-text); }
+.badge-in_progress { background: #e2ecfb; color: #1a4c8e; }
+
+/* ---------- Login page ---------- */
+
+.login-wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; background: var(--color-navy-dark); }
+.login-card { background: #fff; border-radius: 8px; padding: 40px 36px; width: 360px; box-shadow: 0 8px 30px rgba(0,0,0,0.25); }
+.login-card .emblem { text-align: center; font-size: 32px; margin-bottom: 6px; }
+.login-card h1 { font-size: 17px; text-align: center; color: var(--color-navy-dark); margin: 0 0 2px; }
+.login-card .subtitle { text-align: center; font-size: 12px; color: var(--color-text-muted); margin-bottom: 22px; }
+.login-card button[type=submit] { width: 100%; margin-top: 16px; padding: 11px; }
+.login-error { background: var(--color-red-bg); color: var(--color-red-text); padding: 8px 10px; border-radius: 4px; font-size: 12.5px; margin-top: 12px; display: none; }
+.login-card .demo-hint { margin-top: 18px; font-size: 11px; color: var(--color-text-muted); text-align: center; }
+
+/* ---------- Misc ---------- */
+
+.empty-state { text-align: center; padding: 40px 20px; color: var(--color-text-muted); font-size: 13.5px; }
+.text-muted { color: var(--color-text-muted); }
+.mt-0 { margin-top: 0; }
+.disclaimer-strip {
+  background: #fff8e6; border: 1px solid #f0dda0; color: #6b5410;
+  padding: 9px 14px; border-radius: var(--radius); font-size: 12px; margin-bottom: 18px;
+}
+.spinner {
+  display: inline-block; width: 14px; height: 14px; border: 2px solid #cdd8e5;
+  border-top-color: var(--color-navy); border-radius: 50%; animation: spin 0.8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+@media (max-width: 800px) {
+  .app-shell { flex-direction: column; }
+  .sidebar { width: 100%; padding: 12px 0; }
+  .main-content { padding: 18px; }
+  .form-row { grid-template-columns: 1fr; }
+}

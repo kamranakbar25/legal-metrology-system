@@ -1,0 +1,27 @@
+Django>=5.0,<5.1
+djangorestframework>=3.15
+djangorestframework-simplejwt>=5.3
+psycopg2-binary>=2.9
+celery>=5.4
+redis>=5.0
+django-cors-headers>=4.4
+Pillow>=10.4
+django-filter>=24.2
+python-decouple>=3.8
+
+# OCR / CV pipeline
+opencv-python-headless>=4.10
+numpy>=1.26
+rapidfuzz>=3.9
+
+# Reports (PDF/DOCX generation)
+weasyprint>=62.0
+python-docx>=1.1
+
+# Default OCR engine used by the pipeline is MockOCRService (no extra deps
+# beyond the above). Install one of these to use a real OCR engine — see
+# ocr/services.py and its PaddleOCRService docstring for a network-access
+# caveat about PaddleOCR's model downloads in restricted environments.
+# paddleocr
+# paddlepaddle
+# pytesseract   # also requires the `tesseract` binary on PATH / apt package

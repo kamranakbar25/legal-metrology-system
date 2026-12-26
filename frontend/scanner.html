@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scan Product — Legal Metrology Compliance System</title>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/scanner.css">
+</head>
+<body>
+  <div class="app-shell" id="app-shell">
+    <div class="main-content">
+      <div class="page-header">
+        <div>
+          <h1>Scan Product</h1>
+          <div class="subtitle">Inspection #<span id="inspection-id-label">—</span></div>
+        </div>
+      </div>
+
+      <div class="card" style="max-width: 640px;">
+        <h2>Product Details</h2>
+        <form id="product-form">
+          <label for="p_source">Source</label>
+          <select id="p_source">
+            <option value="PHYSICAL" selected>Physical inspection</option>
+            <option value="ECOMMERCE">E-commerce listing</option>
+          </select>
+          <div id="ecommerce-fields" style="display:none;">
+            <label for="p_ecom_filter">Country-of-origin filter on listing (Rule 6(10A))</label>
+            <select id="p_ecom_filter">
+              <option value="">Not yet verified</option>
+              <option value="true">Yes — listing provides a searchable/sortable filter</option>
+              <option value="false">No — listing does not provide this</option>
+            </select>
+          </div>
+
+          <div class="form-row">
+            <div>
+              <label for="p_name">Product Name</label>
+              <input type="text" id="p_name" placeholder="e.g. XYZ Biscuits 200g">
+            </div>
+            <div>
+              <label for="p_brand">Brand</label>
+              <input type="text" id="p_brand">
+            </div>
+          </div>
+          <div class="form-row">
+            <div>
+              <label for="p_category">Category</label>
+              <select id="p_category">
+                <option value="GENERAL">General</option>
+                <option value="FOOD" selected>Food / FMCG</option>
+                <option value="COSMETIC">Cosmetic</option>
+                <option value="PAN_MASALA">Pan masala</option>
+                <option value="MEDICAL_DEVICE">Medical device</option>
+                <option value="HOUSEHOLD">Household</option>
+                <option value="OTHER">Other</option>
+              </select>
+            </div>
+            <div>
+              <label for="p_batch">Batch Number</label>
+              <input type="text" id="p_batch">
+            </div>
+          </div>
+          <label style="display:flex; align-items:center; gap:8px; margin-top:14px;">
+            <input type="checkbox" id="p_imported" style="width:auto;"> Product is imported
+          </label>
+          <button type="submit" class="btn-primary" id="create-product-btn" style="margin-top:14px;">Save Product</button>
+        </form>
+      </div>
+
+      <div class="card" id="upload-card" style="display:none; max-width: 640px;">
+        <h2 id="upload-card-title">Upload Product Images</h2>
+        <p class="text-muted" id="upload-card-hint" style="font-size:12.5px; margin-top:-6px;">
+          Drag in front/back/side/MRP photos of the physical package.
+        </p>
+        <div id="dropzone" class="dropzone">
+          <div id="dropzone-label">📷 Drag &amp; drop images here, or click to browse</div>
+          <input type="file" id="file-input" accept="image/*" multiple style="display:none;">
+        </div>
+        <div id="thumbnail-grid" class="thumbnail-grid"></div>
+
+        <details style="margin-top:16px;">
+          <summary style="cursor:pointer; font-size:12.5px; color:var(--color-text-muted);">
+            Advanced: Reference scale for font-size analysis (optional)
+          </summary>
+          <p class="text-muted" style="font-size:11.5px;">
+            If you placed a ruler, coin, or other known-size object in frame, enter its measured width in
+            pixels and its real-world width in millimetres. This lets the compliance engine estimate physical
+            text height; without it, font-size checks are correctly reported as "undetermined" rather than guessed.
+          </p>
+          <div class="form-row">
+            <div><label for="ref_px">Reference width (pixels)</label><input type="number" id="ref_px" min="1"></div>
+            <div><label for="ref_mm">Reference width (millimetres)</label><input type="number" id="ref_mm" min="1" step="0.1"></div>
+          </div>
+        </details>
+
+        <button type="button" class="btn-primary" id="start-analysis-btn" style="margin-top:16px;" disabled>
+          Start Analysis
+        </button>
+      </div>
+
+      <div class="card" id="processing-card" style="display:none; max-width: 640px;">
+        <h2>Processing</h2>
+        <div id="stepper" class="stepper"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/scanner.js"></script>
+</body>
+</html>

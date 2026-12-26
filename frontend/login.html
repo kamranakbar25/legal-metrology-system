@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login — Legal Metrology Compliance System</title>
+<link rel="stylesheet" href="css/base.css">
+</head>
+<body>
+  <div class="login-wrap">
+    <div class="login-card">
+      <div class="emblem">⚖️</div>
+      <h1>Legal Metrology Compliance System</h1>
+      <div class="subtitle">AI-assisted Enforcement Inspection Tool</div>
+
+      <form id="login-form">
+        <label for="username">Username</label>
+        <input type="text" id="username" required autocomplete="username">
+
+        <label for="password">Password</label>
+        <input type="password" id="password" required autocomplete="current-password">
+
+        <div class="login-error" id="login-error"></div>
+
+        <button type="submit" class="btn-primary" id="login-btn">Sign In</button>
+      </form>
+
+      <div class="demo-hint">Demo accounts: inspector1 / admin1 / reviewer1 — password: testpass123</div>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

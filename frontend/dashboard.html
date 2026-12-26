@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard — Legal Metrology Compliance System</title>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+  <div class="app-shell" id="app-shell">
+    <!-- sidebar injected by JS -->
+    <div class="main-content">
+      <div class="page-header">
+        <div>
+          <h1>Dashboard</h1>
+          <div class="subtitle">Enforcement overview and recent activity</div>
+        </div>
+      </div>
+
+      <div class="disclaimer-strip">
+        System-generated results assist inspection and preliminary compliance assessment. Final legal
+        determination remains with the competent authority.
+      </div>
+
+      <div class="stat-grid" id="stat-grid">
+        <div class="stat-card"><div class="value">—</div><div class="label">Loading…</div></div>
+      </div>
+
+      <div class="card">
+        <h2>Compliance Breakdown</h2>
+        <canvas id="compliance-chart" width="600" height="220"></canvas>
+      </div>
+
+      <div class="card">
+        <h2>Recent Inspections</h2>
+        <table class="data-table" id="recent-table">
+          <thead><tr><th>ID</th><th>Market / Location</th><th>Date</th><th>Status</th></tr></thead>
+          <tbody><tr><td colspan="4" class="empty-state">Loading…</td></tr></tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h2>Most Common Violation Fields</h2>
+        <table class="data-table" id="common-violations-table">
+          <thead><tr><th>Field</th><th>Count</th></tr></thead>
+          <tbody><tr><td colspan="2" class="empty-state">Loading…</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

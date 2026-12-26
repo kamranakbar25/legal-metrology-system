@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>New Inspection — Legal Metrology Compliance System</title>
+<link rel="stylesheet" href="css/base.css">
+</head>
+<body>
+  <div class="app-shell" id="app-shell">
+    <div class="main-content">
+      <div class="page-header">
+        <div>
+          <h1>New Inspection</h1>
+          <div class="subtitle">Record visit details, then add products to scan</div>
+        </div>
+      </div>
+
+      <div class="card" style="max-width: 640px;">
+        <h2>Inspection Details</h2>
+        <form id="inspection-form">
+          <div class="form-row">
+            <div>
+              <label for="date_time">Date &amp; Time</label>
+              <input type="datetime-local" id="date_time" required>
+            </div>
+            <div>
+              <label for="market_name">Market / Store Name</label>
+              <input type="text" id="market_name" placeholder="e.g. Sadar Bazaar">
+            </div>
+          </div>
+
+          <label for="location">Location</label>
+          <input type="text" id="location" required placeholder="Full address / area">
+
+          <div class="form-row">
+            <div>
+              <label for="seller_name">Seller / Distributor Name</label>
+              <input type="text" id="seller_name">
+            </div>
+            <div>
+              <label for="distributor_name">Distributor (if different)</label>
+              <input type="text" id="distributor_name">
+            </div>
+          </div>
+
+          <label for="notes">Notes</label>
+          <textarea id="notes" placeholder="Any initial observations…"></textarea>
+
+          <div class="field-error" id="form-error" style="display:none;"></div>
+          <button type="submit" class="btn-primary" id="submit-btn" style="margin-top:16px;">
+            Create Inspection &amp; Continue
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script>
+    API.requireAuth();
+    document.getElementById("app-shell").insertAdjacentHTML("afterbegin", UI.renderSidebar("inspection.html"));
+
+    const now = new Date();
+    now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
+    document.getElementById("date_time").value = now.toISOString().slice(0, 16);
+
+    document.getElementById("inspection-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const errBox = document.getElementById("form-error");
+      const btn = document.getElementById("submit-btn");
+      errBox.style.display = "none";
+      btn.disabled = true;
+      btn.textContent = "Creating…";
+
+      const payload = {
+        date_time: new Date(document.getElementById("date_time").value).toISOString(),
+        location: document.getElementById("location").value.trim(),
+        market_name: document.getElementById("market_name").value.trim(),
+        seller_name: document.getElementById("seller_name").value.trim(),
+        distributor_name: document.getElementById("distributor_name").value.trim(),
+        notes: document.getElementById("notes").value.trim(),
+      };
+
+      try {
+        const inspection = await API.createInspection(payload);
+        window.location.href = `scanner.html?inspection=${inspection.id}`;
+      } catch (err) {
+        errBox.textContent = "Could not create inspection. Please check the form and try again.";
+        errBox.style.display = "block";
+        btn.disabled = false;
+        btn.textContent = "Create Inspection & Continue";
+      }
+    });
+  </script>
+</body>
+</html>

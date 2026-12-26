@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inspection History — Legal Metrology Compliance System</title>
+<link rel="stylesheet" href="css/base.css">
+</head>
+<body>
+  <div class="app-shell" id="app-shell">
+    <div class="main-content">
+      <div class="page-header">
+        <div>
+          <h1>Inspection History</h1>
+          <div class="subtitle">Search and filter past inspections</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="form-row">
+          <div>
+            <label for="search-input">Search (market / location / seller)</label>
+            <input type="text" id="search-input" placeholder="Type to search…">
+          </div>
+          <div>
+            <label for="status-filter">Status</label>
+            <select id="status-filter">
+              <option value="">All</option>
+              <option value="DRAFT">Draft</option>
+              <option value="IN_PROGRESS">In progress</option>
+              <option value="COMPLETED">Completed</option>
+              <option value="CLOSED">Closed</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <table class="data-table" id="history-table">
+          <thead>
+            <tr><th>ID</th><th>Market / Location</th><th>Inspector</th><th>Date</th><th>Status</th><th>Products</th></tr>
+          </thead>
+          <tbody><tr><td colspan="6" class="empty-state">Loading…</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/history.js"></script>
+</body>
+</html>

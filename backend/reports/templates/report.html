@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  @page { size: A4; margin: 2cm 1.8cm; }
+  body { font-family: 'DejaVu Sans', Arial, sans-serif; font-size: 11px; color: #1a1a1a; }
+  .header { border-bottom: 3px solid #1a3c6e; padding-bottom: 10px; margin-bottom: 18px; }
+  .header h1 { font-size: 18px; color: #1a3c6e; margin: 0 0 4px 0; }
+  .header .subtitle { font-size: 11px; color: #555; }
+  .meta-table { width: 100%; border-collapse: collapse; margin-bottom: 16px; }
+  .meta-table td { padding: 3px 8px 3px 0; font-size: 10.5px; vertical-align: top; }
+  .meta-table td.label { color: #666; width: 140px; }
+  h2.section { font-size: 13px; color: #1a3c6e; border-bottom: 1px solid #ccc; padding-bottom: 4px; margin: 20px 0 10px 0; }
+  table.data { width: 100%; border-collapse: collapse; margin-bottom: 10px; }
+  table.data th { background: #eef2f7; text-align: left; padding: 5px 7px; font-size: 10px; border: 1px solid #d6dee6; }
+  table.data td { padding: 5px 7px; font-size: 10px; border: 1px solid #d6dee6; }
+  .status-pill { display: inline-block; padding: 2px 8px; border-radius: 3px; font-size: 9.5px; font-weight: bold; }
+  .status-compliant { background: #e0f5e9; color: #1a7a3c; }
+  .status-non_compliant { background: #fde3e3; color: #a11d1d; }
+  .status-review_required { background: #fff4d9; color: #93701a; }
+  .status-not_applicable { background: #eee; color: #777; }
+  .sev-critical, .sev-high { color: #a11d1d; font-weight: bold; }
+  .sev-medium { color: #93701a; font-weight: bold; }
+  .sev-low { color: #555; }
+  .sev-review_required { color: #93701a; }
+  .score-box { display: inline-block; border: 2px solid #1a3c6e; border-radius: 6px; padding: 10px 18px; margin: 8px 0 16px 0; }
+  .score-box .num { font-size: 26px; font-weight: bold; color: #1a3c6e; }
+  .disclaimer { margin-top: 24px; padding: 10px; background: #f5f5f5; border-left: 4px solid #999; font-size: 9.5px; color: #444; }
+  .footer { margin-top: 30px; font-size: 9px; color: #888; border-top: 1px solid #ddd; padding-top: 6px; }
+</style>
+</head>
+<body>
+
+  <div class="header">
+    <h1>Legal Metrology Compliance Inspection Report</h1>
+    <div class="subtitle">AI-assisted Legal Metrology Compliance Inspection System</div>
+  </div>
+
+  <table class="meta-table">
+    <tr>
+      <td class="label">Inspection ID</td><td>#{{ inspection.id }}</td>
+      <td class="label">Date</td><td>{{ inspection.date_time|date:"d M Y, H:i" }}</td>
+    </tr>
+    <tr>
+      <td class="label">Inspector</td><td>{{ inspection.inspector.get_full_name|default:inspection.inspector.username }}</td>
+      <td class="label">Location</td><td>{{ inspection.location }}</td>
+    </tr>
+    <tr>
+      <td class="label">Market / Store</td><td>{{ inspection.market_name|default:"—" }}</td>
+      <td class="label">Seller</td><td>{{ inspection.seller_name|default:"—" }}</td>
+    </tr>
+  </table>
+
+  {% for p in products %}
+  <h2 class="section">Product: {{ p.product.name|default:"Unnamed product" }} ({{ p.product.brand|default:"—" }})</h2>
+
+  <div class="score-box">
+    <span class="num">{{ p.score.score }}/100</span>
+    &nbsp;&nbsp;<span class="status-pill status-{{ p.score.status|lower }}">{{ p.score.status }}</span>
+  </div>
+
+  <table class="data">
+    <tr><th>Category</th><td>{{ p.product.get_category_display }}</td>
+        <th>Batch No.</th><td>{{ p.product.batch_number|default:"—" }}</td></tr>
+  </table>
+
+  <h2 class="section" style="font-size:11.5px; border:none; margin-top:12px;">Compliance Checks</h2>
+  <table class="data">
+    <tr><th>Rule</th><th>Requirement</th><th>Status</th><th>Confidence</th><th>Notes</th></tr>
+    {% for c in p.checks %}
+    <tr>
+      <td>{{ c.rule.rule_id }}</td>
+      <td>{{ c.rule.title }}</td>
+      <td><span class="status-pill status-{{ c.status|lower }}">{{ c.status }}</span></td>
+      <td>{{ c.confidence }}</td>
+      <td>{{ c.message }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+
+  {% if p.violations %}
+  <h2 class="section" style="font-size:11.5px; border:none;">Violations</h2>
+  <table class="data">
+    <tr><th>Field</th><th>Severity</th><th>Description</th><th>Legal Reference</th><th>Review Status</th></tr>
+    {% for v in p.violations %}
+    <tr>
+      <td>{{ v.field }}</td>
+      <td class="sev-{{ v.severity|lower }}">{{ v.severity }}</td>
+      <td>{{ v.description }}</td>
+      <td>{{ v.compliance_check.rule.legal_reference }}</td>
+      <td>{{ v.human_review_status }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% endif %}
+
+  <h2 class="section" style="font-size:11.5px; border:none;">Extracted Declarations (OCR)</h2>
+  <table class="data">
+    <tr><th>Field</th><th>Value</th><th>Confidence</th></tr>
+    {% for d in p.declarations %}
+    <tr><td>{{ d.get_field_name_display }}</td><td>{{ d.value_normalized|default:d.value_raw }}</td><td>{{ d.confidence|floatformat:2 }}</td></tr>
+    {% endfor %}
+  </table>
+  {% endfor %}
+
+  <h2 class="section">Inspector Remarks</h2>
+  <p>{{ inspection.notes|default:"None recorded." }}</p>
+
+  <div class="disclaimer">
+    <strong>Disclaimer:</strong> System-generated results are intended to assist inspection and preliminary
+    compliance assessment. Final legal determination remains with the competent authority. This report was
+    generated by an AI-assisted enforcement support tool and does not itself constitute a legal finding.
+  </div>
+
+  <div class="footer">
+    Generated {{ generated_at|date:"d M Y, H:i" }} by {{ generated_by }} &middot;
+    Legal Metrology Compliance System &middot; SIH 2026
+  </div>
+
+</body>
+</html>

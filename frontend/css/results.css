@@ -1,0 +1,30 @@
+.product-block { margin-bottom: 26px; }
+.product-title-row { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+.product-title-row h2 { margin: 0; font-size: 16px; color: var(--color-navy-dark); }
+.score-pill { display: inline-flex; align-items: center; gap: 8px; border: 2px solid var(--color-navy); border-radius: 20px; padding: 4px 14px; font-weight: 700; font-size: 14px; color: var(--color-navy-dark); }
+
+.field-status-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; margin-bottom: 16px; }
+.field-status-item { display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; border: 1px solid var(--color-border); border-radius: var(--radius); font-size: 12.5px; background: #fff; }
+.field-status-item .fname { color: var(--color-text-muted); }
+.status-icon-found { color: var(--color-green-text); font-weight: 700; }
+.status-icon-missing { color: var(--color-red-text); font-weight: 700; }
+
+.violation-row { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid var(--color-border); border-radius: var(--radius); margin-bottom: 8px; background: #fff; cursor: pointer; }
+.violation-row:hover { background: #f9fbfd; border-color: #b9c8d9; }
+.violation-row .vf-field { flex: 1; font-size: 13px; }
+.violation-row .vf-desc { color: var(--color-text-muted); font-size: 12px; }
+
+.panel-backdrop { position: fixed; inset: 0; background: rgba(15,25,40,0.35); z-index: 40; }
+.panel-backdrop.hidden { display: none; }
+.violation-panel {
+  position: fixed; top: 0; right: 0; height: 100vh; width: 460px; max-width: 92vw;
+  background: #fff; box-shadow: -6px 0 24px rgba(0,0,0,0.18); z-index: 50; overflow-y: auto;
+}
+.violation-panel.hidden { display: none; }
+.violation-panel-inner { padding: 20px; }
+.evidence-block { border: 1px solid var(--color-border); border-radius: var(--radius); padding: 12px; margin-bottom: 14px; }
+.evidence-block canvas { width: 100%; border-radius: 4px; border: 1px solid var(--color-border); margin-bottom: 8px; }
+.evidence-block .ocr-text { font-family: monospace; font-size: 12px; background: #f4f6f9; padding: 6px 8px; border-radius: 4px; }
+.review-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+.review-actions button { flex: 1; min-width: 100px; }
+.rule-box { background: #f4f6f9; border-radius: var(--radius); padding: 10px 12px; font-size: 12.5px; margin: 12px 0; }
